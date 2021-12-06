@@ -60,7 +60,7 @@ if (asset != null)
 
 For a fast-follow or on-demand asset pack, use `fetchAssetPack` with the asset pack name, and `getAssetPackStatus` to get the status of this (whether it's installed/ready or not). Status values are in `com.harman.extension.PlayAssetStatus`.
 
-When an asset pack download is completed (or failed) an event is dispatched from the PlayAssetDelivery instance, using `StatusEvent.STATUS` with the `code` value being the asset pack name, and the `level` value being one of the strings from `PlayAssetStatus`.
+When an asset pack download is completed (or failed) an event is dispatched from the PlayAssetDelivery instance, using `PlayAssetDeliveryEvent.PLAY_ASSET_UPDATE` which provides the asset pack name and the status value being one of the enumeration values from `PlayAssetStatus`.
 
 
 To open an asset file from one of these asset packs, you can get the path of the asset pack (once it's installed) via `getAssetPackLocation` and then resolve this using the `File` object, or you can use `getAssetAbsolutePath` which does the same thing. Access can then proceed with `FileStream` in read-only mode.
@@ -87,22 +87,20 @@ public static const NOT_INSTALLED:int = 8;
 
 ```actionscript
 var asset:AssetFile = _assets.openInstallTimeAsset( "path/example.txt" );
-assets.addEventListener( StatusEvent.STATUS, playAssetDelivery_statusHandler );
+assets.addEventListener( PlayAssetDeliveryEvent.PLAY_ASSET_UPDATE, playAssetDelivery_statusHandler );
 
 // Init / fetch etc
 
-
-function playAssetDelivery_statusHandler( event:StatusEvent ):void
+function playAssetDelivery_statusHandler( event:PlayAssetDeliveryEvent ):void
 {
-    trace( "asset pack name: " + event.code );
-    trace( "status: " + event.level ); // Value from PlayAssetStatus
-    
-    switch (event.level)
+    trace( "asset pack name: " + event.assetPackName );
+    trace( "status: " + PlayAssetStatus.getStatus(event.status) ); // Value from PlayAssetStatus
+
+    switch (event.status)
     {
         case PlayAssetStatus.COMPLETED:
         {
             // An asset pack fetch was completed
-            
             break;
         }
     }
