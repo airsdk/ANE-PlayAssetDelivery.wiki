@@ -15,6 +15,34 @@ Add your asset packs to your [application descriptor](https://airsdk.dev/docs/de
 The contents of the `folder` will then be packaged into the asset pack rather than included in the main part of the App Bundle.
 
 
+## Configure the application
+
+This part should be done for you if you use APM. To manually enable the use of Play Asset Delivery, some elements need to be added to your application descriptor `manifestAdditions` section:
+
+```
+	<application android:enabled="true">
+		<activity
+			android:name="com.google.android.play.core.common.PlayCoreDialogWrapperActivity"
+			android:enabled="false"
+			android:exported="false"
+			android:stateNotNeeded="true" />
+		<service
+			android:name="com.google.android.play.core.assetpacks.AssetPackExtractionService"
+			android:enabled="false"
+			android:exported="true" />
+		<service
+			android:name="com.google.android.play.core.assetpacks.ExtractionForegroundService"
+			android:enabled="false"
+			android:exported="false" />
+	</application>
+```
+
+And then within the `extensions` section, you need to include the Play Asset Delivery ANE as well as the [Google Play services ANE from Distriqt](https://github.com/distriqt/ANE-GooglePlayServices/blob/master/lib/com.google.android.play.ane):
+```
+        <extensionID>com.google.android.play</extensionID>
+        <extensionID>com.harman.PlayAssetDelivery</extensionID>
+```
+
 
 ## Initialisation
 
